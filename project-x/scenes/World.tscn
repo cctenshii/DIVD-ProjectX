@@ -34,7 +34,7 @@ ObstacleSizeRange = Vector2(180, 234)
 position = Vector2(3744, 6656)
 
 [node name="Player" parent="." unique_id=1176873748 instance=ExtResource("3")]
-position = Vector2(8274, 3576)
+position = Vector2(7058, 3773)
 
 [node name="Boss" parent="." unique_id=1540628555 instance=ExtResource("4")]
 position = Vector2(8256, 1344)

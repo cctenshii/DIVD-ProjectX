@@ -188,6 +188,20 @@ public partial class ComputerTerminal : QuestInteractable
 		ChipCollected = true;
 		GD.Print("Chip Acquired!");
 
+		PlayerInventory.Instance?.AddItem(
+			"nano_o_chip",
+			"NANO.O CHIP",
+			"ENCRYPTED ACCESS MODULE RETRIEVED FROM THE SECURITY TERMINAL.",
+			"res://assets/images/effects/nano-chip.png" 
+		);
+
+		
+		var questManager = GetNodeOrNull("/root/QuestManager");
+		if (questManager != null && questManager.HasMethod("advance_quest"))
+		{
+			questManager.Call("advance_quest");
+		}
+
 		if (_popupLayer != null)
 		{
 			_popupLayer.Visible = true;
@@ -209,6 +223,8 @@ public partial class ComputerTerminal : QuestInteractable
 			_playerInRange = true;
 		}
 	}
+	
+	
 
 	private void OnBodyExited(Node2D body)
 	{
